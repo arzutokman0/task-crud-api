@@ -30,3 +30,22 @@ A lightweight, in-memory RESTful Task Management API built with Python and FastA
 Creating a new task via POST /tasks:
 
 {"id":4,"title":"Buy milk","done":false}
+
+# Task CRUD API (FastAPI + SQLite)
+
+A RESTful Task CRUD API built with FastAPI and backed by a local SQLite database (`tasks.db`) so task data persists across server restarts.
+
+## Why SQLite?
+* Runs as a single local file (`tasks.db`) with zero external database server setup.
+* Provides persistent storage so tasks are preserved when the server stops or restarts.
+* Built into Python's standard library (`sqlite3`), keeping dependencies minimal and easy to inspect.
+
+## Project Structure & Database Location
+* `db.py` — Manages the SQLite connection, creates the `tasks` table (`id`, `title`, `done`) if it does not exist, and seeds 3 initial tasks only when the table is empty.
+* `main.py` — Defines the FastAPI routes (`GET`, `POST`, `PUT`, `DELETE`) and executes CRUD operations against SQLite.
+* `tasks.db` — Automatically generated in the project root directory (`task-crud-api/tasks.db`) on startup.
+
+## How to Run
+1. Activate your virtual environment (`venv`):
+   ```bash
+   source venv/Scripts/activate
